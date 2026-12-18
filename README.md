@@ -16,29 +16,17 @@ Follow a patient from specialist evidence to a reviewable plan. Scorpius brings 
 
 Built with **React 18, TypeScript, Vite, and Node.js**, including an optional server-side AI integration.
 
-<details>
-<summary>Explore the interface</summary>
+## Explore the project
 
-### Overview
+| Clinical workspace | Research workbench |
+| --- | --- |
+| **Physician workspace**<br>[![Physician workspace](assets/06-physician-workspace.png)](GALLERY.md#physician-workspace) | **Imaging workbench**<br>[![Illustrative CT imaging workbench](assets/14-imaging-workbench.png)](GALLERY.md#imaging-workbench) |
+| **Prevention review**<br>[![Prevention opportunities](assets/10-prevention.png)](GALLERY.md#prevention-review) | **Research cohort**<br>[![De-identified research cohort](assets/12-research-cohort.png)](GALLERY.md#research-cohort) |
 
-![Pulmonary evidence review overview](assets/01-overview.png)
-
-### Case review
-
-![Source-linked case review and clinician decision](assets/02-case-review.png)
-
-### Anatomy exploration
-
-![Interactive pulmonary anatomy view](assets/03-anatomy.png)
-
-### Evidence provenance
-
-![Underlying source record opened during review](assets/04-source-record.png)
-
-</details>
+[View the full project gallery — 24 screenshots across clinical, research, and governance workflows.](GALLERY.md)
 
 ## Source access
 
 This public repository contains the visual showcase. Application source and compiled builds are maintained privately. Recruiters and hiring teams can [contact Rayaan Ansari](https://github.com/ransari21) for a guided walkthrough or to discuss source access.
 
-The walkthrough is a scripted review of synthetic ward encounters and illustrative imagery. The separate research module contains de-identified pilot exports and is outside this walkthrough. UC Davis Health and Scorpius names and marks belong to their respective owners.
+Clinical screens use synthetic encounters. Research screens show de-identified pilot examples and illustrative CT imagery; retrospective model outputs are presented as research context. The captured assistant answer uses the scripted fallback. UC Davis Health and Scorpius names and marks belong to their respective owners.
