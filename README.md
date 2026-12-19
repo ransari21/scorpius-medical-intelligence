@@ -22,6 +22,8 @@ The React application connects clinical and research workspaces through typed re
 
 [Explore the architecture diagram, case flow, and engineering decisions.](ARCHITECTURE.md)
 
+[Read the AI architecture: specialist coordination, contextual prompting, and the implementation status of RAG and MCP.](AI_ARCHITECTURE.md)
+
 ## Explore the project
 
 | Clinical workspace | Research workbench |

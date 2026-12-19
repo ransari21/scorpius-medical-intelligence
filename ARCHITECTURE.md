@@ -34,6 +34,8 @@ flowchart LR
 
 The browser also supports scripted assistant answers, so the demonstration can run without an AI service.
 
+For specialist coordination, the assistant request sequence, and RAG/MCP integration boundaries, see the [AI architecture deep dive](AI_ARCHITECTURE.md).
+
 ## Main components
 
 | Component | Responsibility |
