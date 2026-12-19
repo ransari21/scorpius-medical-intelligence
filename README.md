@@ -16,6 +16,12 @@ Follow a patient from specialist evidence to a reviewable plan. Scorpius brings 
 
 Built with **React 18, TypeScript, Vite, and Node.js**, including an optional server-side AI integration.
 
+## Architecture and engineering
+
+The React application connects clinical and research workspaces through typed records, shared patient context, and source-linked evidence. Local review preparation organizes the loaded record; an optional Node.js proxy supports contextual AI questions with server-side credentials and a scripted fallback.
+
+[Explore the architecture diagram, case flow, and engineering decisions.](ARCHITECTURE.md)
+
 ## Explore the project
 
 | Clinical workspace | Research workbench |
