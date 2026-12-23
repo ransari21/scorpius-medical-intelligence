@@ -1,40 +1,61 @@
 # Scorpius Medical Intelligence
 
-A pulmonary evidence-review prototype that helps clinicians follow a case from specialist findings to a reviewable plan, with a focus on tuberculosis workflows.
+**A pulmonary investigation workstation that connects evidence, specialist collaboration, and clinician review.**
 
-![Scorpius workflow walkthrough](assets/workflow.gif)
+Presented as **PulmoBridge** in [Rayaan Ansari’s portfolio](https://ransari21.github.io/Portfolio/#scorpius-medical-intelligence). Developed at [Scorpius Networks](https://scorpiusnetworks.com/) for a research pilot with UC Davis Health.
 
-Follow a patient from specialist evidence to a reviewable plan. Scorpius brings imaging, laboratory, and microbiology findings into a shared workspace, keeps underlying records accessible, and gives the clinician control over draft requests and follow-up responsibility.
+![Clinical investigation workspace](assets/workstation/01-clinical-overview.png)
 
-## What the walkthrough demonstrates
+The updated workstation brings the selected encounter, source records, teaching anatomy, imaging comparison, laboratory trends, research context, and follow-up ownership into one clinical review flow. A Node.js service executes bounded investigation tasks and records how evidence moves between specialist roles.
 
-- **Connected evidence:** CT, X-ray, biomarker, and microbiology views contribute to a case review package.
-- **Traceable findings:** source links open the underlying record without losing the current review context.
-- **Clinician review:** decision gates pause the replay for approval, editing, decline, or follow-up.
-- **Interactive anatomy:** cursor-based zoom, panning, and regional exploration support the lung teaching view.
-- **Practical interaction design:** named follow-up owners, saved display preferences, reduced motion, responsive layouts, and fullscreen presentation.
+## Follow the workflow
 
-Built with **React 18, TypeScript, Vite, and Node.js**, including an optional server-side AI integration.
+![Investigation walkthrough](assets/workstation/walkthrough.gif)
 
-## Architecture and engineering
+1. Inspect a bundled synthetic encounter and its source records.
+2. Run a multidisciplinary investigation and explore specialist dependencies and evidence exchanges.
+3. Review cited findings, hypotheses, pending results, and source discrepancies.
+4. Apply a clearly labeled simulated result event to create a versioned successor handoff.
+5. Record checked sources, a review annotation, and follow-up ownership, then export the reviewed snapshot.
 
-The React application connects clinical and research workspaces through typed records, shared patient context, and source-linked evidence. Local review preparation organizes the loaded record; an optional Node.js proxy supports contextual AI questions with server-side credentials and a scripted fallback.
+The captures demonstrate the running local application with external AI and live publication lookup disabled. Agent activity comes from backend execution on synthetic records. The reviewer interaction and JSON export were exercised through the interface.
 
-[Explore the architecture diagram, case flow, and engineering decisions.](ARCHITECTURE.md)
+## What changed
 
-[Read the AI architecture: specialist coordination, contextual prompting, and the implementation status of RAG and MCP.](AI_ARCHITECTURE.md)
-
-## Explore the project
-
-| Clinical workspace | Research workbench |
+| Area | Updated behavior |
 | --- | --- |
-| **Physician workspace**<br>[![Physician workspace](assets/06-physician-workspace.png)](GALLERY.md#physician-workspace) | **Imaging workbench**<br>[![Illustrative CT imaging workbench](assets/14-imaging-workbench.png)](GALLERY.md#imaging-workbench) |
-| **Prevention review**<br>[![Prevention opportunities](assets/10-prevention.png)](GALLERY.md#prevention-review) | **Research cohort**<br>[![De-identified research cohort](assets/12-research-cohort.png)](GALLERY.md#research-cohort) |
+| Clinical review | Source navigation, 3D teaching anatomy, comparison views, trends, discrepancies, and timeline |
+| Collaboration | Concurrent source tasks, dependency scheduling, run-scoped artifacts, and recorded exchanges |
+| Evidence review | Provenance, missing-source gaps, hypothesis sufficiency, and explicit abstention |
+| Case updates | Fixed simulated events create versioned handoffs and reuse unchanged specialist artifacts |
+| Human review | Checked source identifiers, notes, dispositions, ownership assignments, and structured export |
+| Prevention | Synthetic event monitoring, approval checks, and governed coordination into a local review queue |
+| Research | Cohort exploration, recorded model validation, curated references, and optional publication metadata lookup |
 
-[View the full project gallery — 24 screenshots across clinical, research, and governance workflows.](GALLERY.md)
+## My contribution
 
-## Source access
+At Scorpius Networks, I contributed to the pulmonary research prototype, source-linked evidence review, clinician approval gates, and research views using de-identified pilot records. This showcase presents the current workstation and its engineering architecture.
 
-This public repository contains the visual showcase. Application source and compiled builds are maintained privately. Recruiters and hiring teams can [contact Rayaan Ansari](https://github.com/ransari21) for a guided walkthrough or to discuss source access.
+## Explore the implementation design
 
-Clinical screens use synthetic encounters. Research screens show de-identified pilot examples and illustrative CT imagery; retrospective model outputs are presented as research context. The captured assistant answer uses the scripted fallback. UC Davis Health and Scorpius names and marks belong to their respective owners.
+- [Interface gallery](GALLERY.md) contains 26 screenshots of the updated workstation.
+- [System architecture](ARCHITECTURE.md) explains the browser, backend, evidence lifecycle, and review boundaries.
+- [AI and collaboration architecture](AI_ARCHITECTURE.md) explains deterministic specialist roles, optional AI drafts, retrieval, and implementation scope.
+
+| Agent collaboration | Human review |
+| --- | --- |
+| ![Backend task graph](assets/workstation/08-agent-network.png) | ![Checked evidence and ownership](assets/workstation/18-review-ownership.png) |
+
+## Verification
+
+The updated source snapshot passed **37 backend tests** and the production frontend build. Browser checks captured all 26 views without JavaScript page errors and verified a simulated evidence update, recorded review, and report export. The build reports a bundle-size warning for the main JavaScript chunk, which is about 906 kB before compression.
+
+These are functional workflow checks. Clinical validation and live patient-specific inference require separate evaluation. Optional AI behavior is covered with a local provider contract. The screenshot session made zero external AI or literature requests.
+
+## Data and source access
+
+Clinical views use synthetic encounters. Research views contain de-identified pilot examples and recorded retrospective outputs. The shared sample CT frames, teaching anatomy, and reconstructed radiograph illustrations are independent of the selected patient. Retrospective metrics are research context.
+
+The application source and compiled builds are private. This public repository contains screenshots, a walkthrough, and architecture documentation. Recruiters can [contact Rayaan Ansari](https://github.com/ransari21) for a guided walkthrough or to discuss technical access.
+
+Scorpius Networks and UC Davis Health names and marks belong to their respective owners. PulmoBridge is the portfolio project name.

@@ -1,75 +1,76 @@
-# Architecture
+# Scorpius Medical Intelligence architecture
 
-[Project overview](README.md) · [Interface gallery](GALLERY.md)
+[Project overview](README.md) · [AI architecture](AI_ARCHITECTURE.md) · [Interface gallery](GALLERY.md)
 
-Scorpius Medical Intelligence is a React and TypeScript prototype for reviewing pulmonary evidence and coordinating the next clinical decision. The interface runs from bundled demonstration records, with an optional Node.js service for AI-assisted questions. Clinical workflow state and assistant responses have separate paths.
+Scorpius Medical Intelligence, presented as **PulmoBridge** in Rayaan Ansari’s portfolio, combines a React and TypeScript workstation with a Node.js investigation service. Developed at Scorpius Networks, the prototype brings pulmonary evidence, specialist review, and follow-up ownership into a shared workspace.
 
 ## System view
 
 ```mermaid
-flowchart LR
-  subgraph Browser["Browser: React + TypeScript"]
-    Data["Synthetic encounters and de-identified research examples"]
-    Adapter["Typed data adapters and lookups"]
-    State["Shared state and hash routing"]
-    UI["Clinical and research workspaces"]
-    Review["Evidence packages and follow-up ownership"]
-    Source["Source record viewer"]
-    Assistant["Assistant UI and response adapters"]
-    Data --> Adapter --> UI
-    State <--> UI
-    UI --> Review
-    UI --> Source
-    UI <--> Assistant
+flowchart TB
+  subgraph Browser[Browser workstation]
+    UI[Clinical review, agent intelligence, and evidence research]
+    Context[Selected case and encounter context]
+    Sources[Source record inspector]
+    Assistant[Contextual assistant]
+    Context --> UI
+    UI --> Sources
+    UI --> Assistant
   end
-  subgraph Service["Optional Node.js service"]
-    Proxy["AI status and chat endpoints"]
-    Config["Server-side credentials and system prompt"]
-    Config --> Proxy
+  subgraph Backend[Node.js service]
+    API[Capability-scoped investigation API]
+    Catalog[Bundled synthetic case catalog]
+    Scheduler[Dependency scheduler]
+    Artifacts[Run-scoped evidence and artifacts]
+    Review[Review dispositions and report export]
+    Prevention[Governed prevention review queue]
+    Proxy[Server-owned AI proxy]
+    API --> Scheduler
+    Catalog --> Scheduler
+    Scheduler --> Artifacts
+    Artifacts --> Review
+    Prevention --> Scheduler
+    Artifacts --> Prevention
   end
-  Assistant -. "Question and selected record context" .-> Proxy
-  Proxy -. "Structured response" .-> Assistant
-  Proxy <--> Provider["OpenAI-compatible API"]
+  UI <--> API
+  UI <--> Prevention
+  Assistant <--> Proxy
+  Artifacts -. Optional bounded draft .-> Proxy
+  Proxy <--> Provider[Configured AI provider]
+  Scheduler -. Optional fixed query .-> Publications[Europe PMC publication metadata]
+  Review -. Optional persistence .-> Archive[Local reviewed-run archive]
+  Review --> UI
 ```
 
-The browser also supports scripted assistant answers, so the demonstration can run without an AI service.
+The browser provides patient selection, evidence inspection, research views, simulated care workflows, and assistant access. The Node service serves the built application and runs the collaboration and AI endpoints. Local development mounts the same backend handlers through Vite.
 
-For specialist coordination, the assistant request sequence, and RAG/MCP integration boundaries, see the [AI architecture deep dive](AI_ARCHITECTURE.md).
+## An investigation through the system
 
-## Main components
+1. **Select an encounter.** The workstation opens a bundled synthetic case with existing clinical, imaging, laboratory, and microbiology records.
+2. **Choose the investigation.** A bounded objective determines the relevant source tasks and downstream dependencies.
+3. **Normalize evidence.** The service creates a run-scoped snapshot with case and encounter identifiers, source references, modality, timestamps, provenance, verification state, and limitations.
+4. **Execute specialist tasks.** Independent source reviews run concurrently. Dependent steps consume their explicit artifacts, validate references, identify gaps, and assemble a handoff.
+5. **Inspect the execution.** Agent Intelligence displays actual task events, artifact exchanges, abstentions, timing, and reused work. Evidence & Research exposes findings, hypotheses, sources, and unresolved questions.
+6. **Record review.** A run-access holder can record a disposition, annotation, checked sources, and follow-up assignments, then export the reviewed snapshot.
 
-| Component | Responsibility |
-| --- | --- |
-| React application shell | Navigation, patient context, display preferences, notifications, and shared access to the assistant. Hash routes support direct links to individual views. |
-| Data adapters | Expose typed patient, action, and model records through asynchronous mock APIs and synchronous lookups. Research views also use bundled pilot exports. |
-| Evidence review | Organize available imaging, laboratory, microbiology, and coordination records into a review package. Keep pending results, missing inputs, and formal-read status visible. |
-| Source viewer | Resolve evidence identifiers to their underlying record and provenance without losing the current review context. |
-| Anatomy and imaging | Provide regional teaching anatomy, cursor zoom and pan, and an illustrative CT workbench with slice navigation and display windows. |
-| Assistant integration | Assemble the selected context and question, normalize live or scripted responses, and render record citations. Patient citation identifiers are checked against the selected record. |
-| Optional Node.js service | Serve the built application and proxy AI requests. Credentials and the master system prompt remain on the server. |
+Two fixed teaching events can add a simulated microbiology result or report-availability update. Each produces a versioned successor, reruns affected dependencies, and reuses unchanged artifacts. Earlier evidence and review decisions remain attached to their versions.
 
-## A case moving through the system
+## Prevention and coordination
 
-1. **Open an encounter.** A route selects a bundled patient record and its associated evidence.
-2. **Prepare the review.** Local role functions inventory imaging, laboratory results, microbiology, and coordination gaps. A record fingerprint detects when a prepared package is stale.
-3. **Inspect the evidence.** Source links open the original demonstration record. Unavailable test results retain their pending or missing status.
-4. **Record the decision.** Clinician review updates local draft decisions and activity. Follow-up fields associate an owner, due time, and note with an unresolved item.
-5. **Ask a contextual question.** The assistant uses a scripted response or sends selected context through the optional server proxy. Its response is displayed separately from the approval workflow.
+The prevention service monitors a server-owned synthetic event stream for concerns such as pending or corrected microbiology, comparison-report changes, and missing screening context. An investigation supports a proposed local review task.
 
-## Engineering decisions
+Approval and execution checks cover the selected case and encounter, workspace revision, reviewer permission, evidence provenance, snapshot freshness, allowed destination, approval integrity, and duplicate work. Approval expiry and a bounded retry count constrain execution. The destination is a local review queue. Pause, defer, reject, acknowledgement, and completion states make responsibility visible.
 
-| Decision | Benefit and tradeoff |
-| --- | --- |
-| React context and typed records | Keep shared patient context and workflow transitions inspectable in a compact prototype. Workflow state is held in memory while the application is open. |
-| Selective browser persistence | Theme preferences and research chat history survive refresh through local storage. This is browser-local persistence, separate from the in-memory review state. |
-| Source identifiers in findings | Let a reviewer move from a summary to its supporting record. Citation validation checks identifier membership; factual accuracy still requires review. |
-| Separate live AI from local review | Preserve a usable scripted demonstration when the AI service is unavailable. Preparing a review package does not depend on a model call. |
-| Server-side AI proxy | Keep API credentials out of the client bundle and apply request-size limits, timeouts, origin checks, and in-memory usage limits in one place. |
+## State and access boundaries
 
-## Delivery and current scope
+Run-specific endpoints require an associated bearer capability. Active runs, counters, and session workflow state are process-local. Reviewed synthetic snapshots can be retained in an optional local archive. These mechanisms support the demonstration’s review flow. Institutional identity, tenant authorization, shared durable storage, and clinical-system access remain integration work.
 
-Vite produces the application build. A plain Node.js server can serve that build alongside the AI endpoints; a multi-stage Docker configuration packages this deployment. A separate single-file demo build supports scripted presentation without the proxy.
+The AI proxy keeps credentials and the master prompt on the server. It applies origin checks, request limits, timeouts, and usage limits. The assistant has a scripted fallback. The investigation service also supports an optional bounded AI draft, described in the [AI architecture](AI_ARCHITECTURE.md).
 
-The specialist replay is scripted, and review preparation organizes existing records. The prototype displays exported research results rather than running CT, X-ray, biomarker, or ensemble inference. Clinical approvals and communications are simulated locally. Authentication, shared durable storage, live EHR/PACS/DICOM connections, and deployed specialist inference services are future integration work.
+## Imaging and verification
 
-Application source and compiled builds remain in a private repository. This public overview documents the architecture and implementation choices for a technical discussion.
+The CT viewer offers slice navigation, window presets, cine playback, and overlays using 139 anonymous sample frames shared across demonstration cases. Those frames, the anatomy illustration, and radiograph placeholders are independent of the selected patient. Specialist adapters read stored findings and model outputs.
+
+The reviewed snapshot passed **37 automated backend tests** and the production frontend build. Tests cover workflow dependencies, evidence isolation, missing and conflicting inputs, provider failures, versioned updates, HTTP review flows, and prevention policy behavior. Clinical accuracy and patient-specific imaging inference require separate evaluation.
+
+Application source and compiled builds remain private. This public case study presents the interface, architecture, and engineering decisions.

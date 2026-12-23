@@ -1,167 +1,161 @@
-# Project gallery
+# Updated workstation gallery
 
-[Back to the project overview](README.md)
+[Project overview](README.md) · [System architecture](ARCHITECTURE.md) · [AI architecture](AI_ARCHITECTURE.md)
 
-Explore the prototype through 24 screenshots. Clinical screens use synthetic ward encounters. Research screens show de-identified pilot examples, illustrative CT imagery, and retrospective model outputs for research review. The assistant response captured here uses the scripted fallback.
+These 26 screenshots show the running local workstation. Clinical cases and update events are synthetic. CT samples and anatomy are teaching assets. Research metrics are recorded retrospective outputs. External AI and publication lookup were disabled for the capture session.
 
-Application source and compiled builds remain private. This gallery contains interface images and descriptions.
+## Clinical investigation workspace
 
-**Jump to:** [Clinical workflow](#clinical-workflow) · [Research and analysis](#research-and-analysis) · [Governance and support](#governance-and-support) · [Overview and anatomy](#overview-and-anatomy)
+Synthetic encounter, source navigation, teaching anatomy, chart findings, model context, and timeline.
 
-## Clinical workflow
+![Clinical investigation workspace](assets/workstation/01-clinical-overview.png)
 
-### Physician workspace
+## Light workspace
 
-A case-centered desk brings evidence review, follow-up ownership, clinical questions, and draft requests into one workspace.
+Alternative display palette for the same synthetic encounter.
 
-![Physician workspace](assets/06-physician-workspace.png)
+![Light workspace](assets/workstation/02-light-workspace.png)
 
-### Ward worklist
+## Evidence and findings
 
-Synthetic ward encounters are organized by recorded assessment, recent changes, and evidence gaps to help a reviewer choose the next case.
+Recorded chart sources grouped by modality and status.
 
-![Ward worklist](assets/07-ward-worklist.png)
+![Evidence and findings](assets/workstation/03-evidence-findings.png)
 
-### Patient case
+## Imaging comparison
 
-The patient record connects assessments, imaging, laboratory findings, and notes with the evidence behind them.
+Demonstration CT and reconstructed radiograph views with their source context.
 
-![Synthetic patient case](assets/08-patient-case.png)
+![Imaging comparison](assets/workstation/04-imaging-comparison.png)
 
-### Action review
+## Longitudinal trends
 
-Suggested interventions appear with their rationale, destination, and an explicit clinician review step.
+Synthetic laboratory history displayed alongside the current encounter.
 
-![Action review queue](assets/09-action-review.png)
+![Longitudinal trends](assets/workstation/05-laboratory-trends.png)
 
-### Prevention review
+## Source discrepancies
 
-Prevention opportunities bring recorded risks and proposed next steps into a review workflow. Values shown are demonstration estimates.
+Review of a recorded result and its source-system flag.
 
-![Prevention opportunities](assets/10-prevention.png)
+![Source discrepancies](assets/workstation/06-source-discrepancy.png)
 
-### Care coordination
+## Investigation ready for review
 
-A task board gives follow-ups an owner and tracks progress alongside simulated team communications.
+A completed backend task graph produces a handoff from the selected synthetic case.
 
-![Care coordination board](assets/11-care-coordination.png)
+![Investigation ready for review](assets/workstation/07-investigation-ready.png)
 
-## Research and analysis
+## Agent collaboration network
 
-### Research cohort
+Actual backend task states and recorded evidence exchanges across the run.
 
-The de-identified research cohort can be explored separately from the synthetic ward workflow.
+![Agent collaboration network](assets/workstation/08-agent-network.png)
 
-![De-identified research cohort](assets/12-research-cohort.png)
+## Dependency stages
 
-### Research case
+Specialist findings feed validation, synthesis, coordination, and the orchestrator.
 
-A de-identified pilot case brings study metadata, model outputs, and research evidence together in a case workbench.
+![Dependency stages](assets/workstation/09-dependency-stages.png)
 
-![Research case workbench](assets/13-research-case.png)
+## Specialist inspector
 
-### Imaging workbench
+Stored CT findings, evidence references, and downstream contributions.
 
-The illustrative CT viewer supports slice navigation, display windows, overlays, and links to research results.
+![Specialist inspector](assets/workstation/10-specialist-inspector.png)
 
-![Illustrative CT imaging workbench](assets/14-imaging-workbench.png)
+## Specialist abstention
 
-### Model evidence
+Pending microbiology remains explicit rather than becoming a completed finding.
 
-Model documentation presents intended use, evaluation context, limitations, and reasons an input may be declined.
+![Specialist abstention](assets/workstation/11-specialist-abstention.png)
 
-![Model and evidence documentation](assets/15-model-evidence.png)
+## Evidence and literature
 
-### Research assistant
+Run-scoped records, provenance, references, and evidence checks.
 
-Questions can be framed around a selected patient, a research case, or a reference context.
+![Evidence and literature](assets/workstation/12-evidence-literature.png)
 
-![Research assistant workspace](assets/16-research-assistant.png)
+## Clinician handoff
 
-### Assistant answer
+Review-ready synthesis with uncertainty and proposed follow-up ownership.
 
-The response shown is the application's **scripted fallback**, with record citations available for inspection.
+![Clinician handoff](assets/workstation/13-review-handoff.png)
 
-![Scripted assistant answer with source citations](assets/21-assistant-answer.png)
+## Evidence gaps
 
-### Model performance
+Pending sources and source discrepancies carry proposed reviewers and follow-up status.
 
-Internal retrospective results appear alongside the confusion matrix, cohort distribution, and evaluation limitations.
+![Evidence gaps](assets/workstation/14-evidence-gaps.png)
 
-![Retrospective model performance](assets/22-model-performance.png)
+## Hypothesis review
 
-## Governance and support
+Cited evidence sufficiency and unresolved alternatives for human review.
 
-### Reports
+![Hypothesis review](assets/workstation/15-hypothesis-review.png)
 
-Demonstration reports have a type, author, status, and review workflow.
+## Versioned evidence update
 
-![Reports workspace](assets/17-reports.png)
+A fixed synthetic microbiology event creates a successor handoff and reconciles pending follow-ups.
 
-### Audit trail
+![Versioned evidence update](assets/workstation/16-updated-handoff.png)
 
-A chronological activity view records simulated agent events and clinician decisions across the workflow.
+## Updated execution lineage
 
-![Audit and activity trail](assets/18-audit-trail.png)
+Changed evidence triggers affected tasks while unchanged artifacts can be reused.
 
-### Help and glossary
+![Updated execution lineage](assets/workstation/17-update-lineage.png)
 
-Contextual help and a searchable glossary explain the interface, terminology, and available actions.
+## Review and ownership
 
-![Help and glossary](assets/19-help-glossary.png)
+The local reviewer records checked sources, an annotation, and follow-up ownership.
 
-### AI autonomy
+![Review and ownership](assets/workstation/18-review-ownership.png)
 
-Configuration shows how autonomy choices are represented in the demo and which actions require human review.
+## Recorded review
 
-![AI autonomy configuration](assets/23-ai-autonomy.png)
+A disposition and checked evidence remain attached to this handoff version.
 
-### Guardrails
+![Recorded review](assets/workstation/19-recorded-review.png)
 
-Approval rules and threshold settings make the prototype's proposed limits visible to the reviewer.
+## Imaging studio
 
-![Guardrails and approval rules](assets/24-guardrails.png)
+Independent teaching CT sample with reconstruction controls and source limitations.
 
-## Overview and anatomy
+![Imaging studio](assets/workstation/20-imaging-studio.png)
 
-### Evidence overview
+## Prevention and intervention
 
-Four specialist evidence views surround a conceptual lung illustration and feed a clinician review workspace.
+Synthetic event monitoring and review proposals within the local authorization boundary.
 
-![Pulmonary evidence overview](assets/01-overview.png)
+![Prevention and intervention](assets/workstation/21-prevention-workspace.png)
 
-### Prepared case review
+## Research intelligence
 
-The local review package inventories available sources and unresolved inputs before the clinician reviews a draft.
+Cohort context, recorded model results, research questions, and evidence review.
 
-![Prepared case review and clinician decision](assets/02-case-review.png)
+![Research intelligence](assets/workstation/22-research-intelligence.png)
 
-### Anatomy exploration
+## Prevention case
 
-A teaching illustration supports region selection, cursor-based zoom, and exploration of general pulmonary anatomy.
+A second bundled encounter with recorded microbiology and pending culture context.
 
-![Interactive pulmonary anatomy](assets/03-anatomy.png)
+![Prevention case](assets/workstation/23-prevention-case.png)
 
-### Source record
+## Missing evidence case
 
-Opening the underlying record exposes its source text and encounter context while preserving the current review.
+Admission-only synthetic case demonstrates source gaps and specialist abstention.
 
-![Underlying source record](assets/04-source-record.png)
+![Missing evidence case](assets/workstation/24-missing-evidence.png)
 
-### Platform overview
+## Recorded model validation
 
-A broader platform view connects current work, patient priorities, research areas, and recent activity.
+Retrospective model metrics and failure context shown as research outputs.
 
-![Platform overview](assets/05-platform-overview.png)
+![Recorded model validation](assets/workstation/25-model-validation.png)
 
-### Guided demo
+## Contextual assistant
 
-A staged walkthrough lets a viewer follow the patient review sequence and the handoff to a clinician.
+Patient-scoped assistant workspace with demo mode and server-owned AI configuration.
 
-![Guided demonstration](assets/20-demo-walkthrough.png)
-
----
-
-[Return to the project overview and source-access information](README.md#source-access)
-
-UC Davis Health and Scorpius names and marks belong to their respective owners.
+![Contextual assistant](assets/workstation/26-contextual-copilot.png)
