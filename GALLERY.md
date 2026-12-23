@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [System architecture](ARCHITECTURE.md) · [AI architecture](AI_ARCHITECTURE.md)
 
-These 26 screenshots show the running local workstation. Clinical cases and update events are synthetic. CT samples and anatomy are teaching assets. Research metrics are recorded retrospective outputs. External AI and publication lookup were disabled for the capture session.
+These 31 screenshots show the running local workstation. Clinical cases and update events are synthetic. CT samples and anatomy are teaching assets. Research metrics are recorded retrospective outputs. External AI and publication lookup were disabled for the capture session.
 
 ## Clinical investigation workspace
 
@@ -159,3 +159,33 @@ Retrospective model metrics and failure context shown as research outputs.
 Patient-scoped assistant workspace with demo mode and server-owned AI configuration.
 
 ![Contextual assistant](assets/workstation/26-contextual-copilot.png)
+
+## Disease Atlas
+
+Interactive teaching patterns on the 3D lung model, independent of selected case evidence.
+
+![Disease Atlas](assets/workstation/27-disease-atlas.png)
+
+## Atlas pattern inspector
+
+Selecting a teaching pattern opens its anatomy, limitations, and inspection controls.
+
+![Atlas pattern inspector](assets/workstation/28-atlas-pattern.png)
+
+## Preventive monitoring
+
+Synthetic signal checks, evidence changes, and review status.
+
+![Preventive monitoring](assets/workstation/29-preventive-monitoring.png)
+
+## Intervention queue
+
+Proposed local review tasks and their authorization states.
+
+![Intervention queue](assets/workstation/30-intervention-queue.png)
+
+## Intervention review
+
+Source evidence, reviewer controls, and policy checks for a proposed local review task.
+
+![Intervention review](assets/workstation/31-intervention-review.png)

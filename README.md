@@ -8,6 +8,18 @@ Presented as **PulmoBridge** in [Rayaan Ansari’s portfolio](https://ransari21.
 
 The updated workstation brings the selected encounter, source records, teaching anatomy, imaging comparison, laboratory trends, research context, and follow-up ownership into one clinical review flow. A Node.js service executes bounded investigation tasks and records how evidence moves between specialist roles.
 
+## Disease Atlas, prevention, and intervention
+
+The Disease Atlas explores illustrative pulmonary patterns in teaching anatomy, independently of case evidence. Prevention tracks synthetic events, while Intervention Review brings evidence, policy checks, and reviewer approval into the local follow-up workflow.
+
+| [Disease Atlas](GALLERY.md#disease-atlas) | [Atlas pattern inspector](GALLERY.md#atlas-pattern-inspector) |
+| --- | --- |
+| [![Disease Atlas](assets/workstation/27-disease-atlas.png)](assets/workstation/27-disease-atlas.png) | [![Atlas pattern inspector](assets/workstation/28-atlas-pattern.png)](assets/workstation/28-atlas-pattern.png) |
+| [**Preventive Monitoring**](GALLERY.md#preventive-monitoring) | [**Intervention Review**](GALLERY.md#intervention-review) |
+| [![Preventive Monitoring](assets/workstation/29-preventive-monitoring.png)](assets/workstation/29-preventive-monitoring.png) | [![Intervention Review](assets/workstation/31-intervention-review.png)](assets/workstation/31-intervention-review.png) |
+
+See the [intervention queue](assets/workstation/30-intervention-queue.png) for proposed local tasks and their review states.
+
 ## Follow the workflow
 
 ![Investigation walkthrough](assets/workstation/walkthrough.gif)
@@ -38,7 +50,7 @@ At Scorpius Networks, I contributed to the pulmonary research prototype, source-
 
 ## Explore the implementation design
 
-- [Interface gallery](GALLERY.md) contains 26 screenshots of the updated workstation.
+- [Interface gallery](GALLERY.md) contains 31 screenshots of the updated workstation.
 - [System architecture](ARCHITECTURE.md) explains the browser, backend, evidence lifecycle, and review boundaries.
 - [AI and collaboration architecture](AI_ARCHITECTURE.md) explains deterministic specialist roles, optional AI drafts, retrieval, and implementation scope.
 
@@ -48,7 +60,7 @@ At Scorpius Networks, I contributed to the pulmonary research prototype, source-
 
 ## Verification
 
-The updated source snapshot passed **37 backend tests** and the production frontend build. Browser checks captured all 26 views without JavaScript page errors and verified a simulated evidence update, recorded review, and report export. The build reports a bundle-size warning for the main JavaScript chunk, which is about 906 kB before compression.
+The updated source snapshot passed **37 backend tests** and the production frontend build. Browser checks captured all 31 views without JavaScript page errors and verified a simulated evidence update, recorded review, and report export. The build reports a bundle-size warning for the main JavaScript chunk, which is about 906 kB before compression.
 
 These are functional workflow checks. Clinical validation and live patient-specific inference require separate evaluation. Optional AI behavior is covered with a local provider contract. The screenshot session made zero external AI or literature requests.
 
